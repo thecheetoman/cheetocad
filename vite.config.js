@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           main: resolve(__dirname, 'index.html'),
+          macropad: resolve(__dirname, "public\gooberPad.html"),
         },
       },
     },
