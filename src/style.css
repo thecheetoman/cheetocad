@@ -1,21 +1,34 @@
+@font-face {
+  font-family: 'sixtyFour';
+  src: url('./assets/fonts/SixtyFour.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ubuntuMono';
+  src: url('./assets/fonts/UbuntuMono.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
+  --text: #F4F4F5;
+  --text-h: #ffffff;
+  --bg: #000  ;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
-  --accent: #aa3bff;
+  --accent: rgb(255, 255, 0);
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --sixty4: sixtyFour;
+  --uMono: ubuntuMono;
 
-  font: 18px/150% var(--sans);
+  font: 18px/150% var(--sixty4);
   letter-spacing: 0.18px;
   color: var(--text);
   background: var(--bg);
@@ -25,57 +38,96 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (max-width: 1024px) {
-  :root {
-    font-size: 16px;
-  }
-}
-
 body {
   margin: 0;
   min-height: 100vh;
 }
 
-/* Layout */
-.container {
-  width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 0 24px;
+.page-layout {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  min-height: 100vh;
 }
 
+.main-content {
+  padding: 48px 40px;
+  text-align: left;
+}
+
+
 section {
-  padding: 64px 0;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Typography */
-h1,
-h2,
-h3 {
-  font-family: var(--heading);
-  font-weight: 600;
-  color: var(--text-h);
-  margin: 0 0 16px;
-}
-
 h1 {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  color: var(--text-h);
+  font: var(--sixty4);
+  font-size: 30px;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
 h2 {
+  color: var(--text-h);
+  font-family: var(--uMono);
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 h3 {
+  color: var(--text);
+  font-family: var(--uMono);
   font-size: 1.15rem;
   line-height: 1.3;
 }
 
 p {
+  color: var(--text);
+  font-family: var(--uMono);
   margin: 0 0 16px;
   max-width: 65ch;
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 80rem;
+}
+
+.project-card {
+    background: #131314;
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.project-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+.sidebar {
+  padding: 48px 24px;
+  border-right: 1px solid var(--accent);
+  text-align: left;
+  position: sticky;
+  top: 0;
+  height: 10 450;
+  box-sizing: border-box;
+}
+
+
+a{
+  color: var(--accent);
+  font-family: var(--uMono);
 }
