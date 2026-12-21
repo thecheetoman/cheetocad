@@ -64,3 +64,5 @@ EX:
     "link": "gooberPadSplit/gooberPadLoader.html"
   },
 ```
+# AI use disclosure
+AI was used to assist in parsing the huge eDrawings html files and returning what elements should be deleted or have their color flipped.
