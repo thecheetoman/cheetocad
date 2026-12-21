@@ -7,7 +7,6 @@ for(let eachProject of projects){
     const img = document.createElement('img')
     img.className = 'project-image'
     img.src = eachProject.image
-    img.alt = `${eachProject.title} preview`
     card.appendChild(img)
     const title = document.createElement('h3')
     title.textContent = eachProject.title
