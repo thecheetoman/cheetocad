@@ -1,0 +1,48 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRCDrivebase</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+  #status { position: absolute; inset: 0; display: grid; place-content: center; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style>
+</head>
+<body>
+<div id="status">Loading model...</div>
+<script>
+const parts = ["part-bf7e2de2-1.bin", "part-bf7e2de2-2.bin", "part-bf7e2de2-3.bin"];
+
+async function load() {
+  const status = document.getElementById("status");
+
+  let done = 0;
+  const buffers = await Promise.all(parts.map(async name => {
+    const response = await fetch(name);
+    if (!response.ok) throw new Error(name + " returned " + response.status);
+    const buffer = await response.arrayBuffer();
+    status.textContent = "loading model " + (++done) + " of " + parts.length;
+    return buffer;
+  }));
+
+  status.textContent = "opening model";
+  const stream = new Blob(buffers).stream().pipeThrough(new DecompressionStream("gzip"));
+  const bytes = await new Response(stream).arrayBuffer();
+
+  const frame = document.createElement("iframe");
+  frame.title = "edrawings split file viewer";
+  frame.allowFullscreen = true;
+  frame.src = URL.createObjectURL(new Blob([bytes], { type: "text/html" }));
+  frame.onload = () => status.remove();
+  document.body.appendChild(frame);
+}
+
+load().catch(error => {
+  document.getElementById("status").textContent = "couldn't load model, error: " + error.message;
+});
+</script>
+</body>
+</html>

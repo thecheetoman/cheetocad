@@ -10,5 +10,11 @@
     "description": "Basic FRC driverstation made for team 2658. Uses 1/8 in polycarb sheets, 1x1 box tubing, and 3d printed parts",
     "image": "2658DriverstationSplit/driverstation.png",
     "link": "2658DriverstationSplit/2658DriverstationLoader.html"
+  },
+  {
+    "title": "FRC Drivetrain",
+    "description": "Full 2027 ready FRC Swerve drivebase made for personal learning in solidworks. Includes systemcore and all other electronics with bumpers. MOST FASTENERS REMOVED FOR PERFORMANCE!",
+    "image": "FRCDrivebaseSplit/drivebase.png",
+    "link": "FRCDrivebaseSplit/FRCDrivebaseLoader.html"
   }
 ]
